@@ -1,14 +1,14 @@
-{% set python_min = "3.10" %}
+{% set python_min = "3.12" %}
 {% set name = "emg3d" %}
-{% set version = "1.9.1" %}
+{% set version = "1.10.0" %}
 
 package:
   name: {{ name|lower }}
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
-  sha256: c1d3796d7cbb4cdc41bd12bce0e129d528855956fdb8b759abbfa004588c2dd3
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/{{ name }}-{{ version }}.tar.gz
+  sha256: 081de503f07f4749ff5f2217ac80c5307092a3b30f84ee06ece346cf361b0de0
 build:
   noarch: python
   number: 0
@@ -25,7 +25,7 @@ requirements:
   run:
     - python >={{ python_min }}
     - numpy
-    - scipy >=1.10
+    - scipy >=1.15
     - numba
     - empymod >=2.3.2
 
